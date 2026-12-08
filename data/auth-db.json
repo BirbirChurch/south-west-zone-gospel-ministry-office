@@ -1,0 +1,114 @@
+{
+  "superAdminHash": "81a4fd629fe4db82ca6d76116619efd9:1339a693dd04048c566d0e3c923d15fd566f8cbdc6e13d7e632bf09ccc22714cbd4dab05f647a5ae15040042aa211004d5873f7d74f4131a6d6c43a3e6c17822",
+  "accessCodes": [
+    {
+      "id": "zone-coordinator-primary",
+      "label": "የቀጠናው አስተባባሪ",
+      "role": "coordinator",
+      "portalType": "zone",
+      "allowedSections": [
+        "zone",
+        "overview",
+        "fellowships",
+        "gospel",
+        "spiritual",
+        "admin",
+        "missionaries"
+      ],
+      "active": true,
+      "createdAt": "2026-12-08T19:58:44.206Z",
+      "pinHash": "cc953fc44d093d2bf2c85395174e2a2d:3112f139180a492a500ba3cc1ef932ecaf153d2cc92cb7e2391295594ad0d8991952f405d19e849db0e3888644f1ee28fe3e0b1b207e22c60305ada3cdee63d5",
+      "lastUsedAt": "2026-12-08T20:07:10.026Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "log-1796760430080-09464d",
+      "timestamp": "2026-12-08T20:07:10.080Z",
+      "actor": "ያልተረጋገጠ ሙከራ (ሕብረቶች)",
+      "action": "የሕብረት መግቢያ ሙከራ አልተሳካም",
+      "detail": "ሕብረት: fel-mirab-abaya",
+      "status": "warning"
+    },
+    {
+      "id": "log-1796760430076-5273da",
+      "timestamp": "2026-12-08T20:07:10.076Z",
+      "actor": "ያልተረጋገጠ ሙከራ (ደቡብ ምዕራብ ቀጠና)",
+      "action": "የቀጠና መግቢያ ሙከራ አልተሳካም",
+      "detail": "የተሳሳተ ወይም ያልተፈጠረ የቀጠና ሚስጢር ቁጥር።",
+      "status": "warning"
+    },
+    {
+      "id": "log-1796760430026-968696",
+      "timestamp": "2026-12-08T20:07:10.027Z",
+      "actor": "የቀጠናው አስተባባሪ",
+      "action": "ወደ ስርዓቱ ገብተዋል (ደቡብ ምዕራብ ቀጠና)",
+      "detail": "የቀጠና መግቢያ (የቀጠናው አስተባባሪ)",
+      "status": "info"
+    },
+    {
+      "id": "log-1796760429921-b9c53d",
+      "timestamp": "2026-12-08T20:07:09.921Z",
+      "actor": "መጋቢ ደስታ ደኤ (የዋና አድሚን)",
+      "action": "ወደ ስርዓቱ ገብተዋል (የዋና አድሚን)",
+      "detail": "በዋና አድሚን ሚስጢር ቁጥር ተረጋግጧል።",
+      "status": "success"
+    },
+    {
+      "id": "log-1796760301983-ba9a75",
+      "timestamp": "2026-12-08T20:05:01.983Z",
+      "actor": "መጋቢ ደስታ ደኤ (የዋና አድሚን)",
+      "action": "ወደ ስርዓቱ ገብተዋል (የዋና አድሚን)",
+      "detail": "በዋና አድሚን ሚስጢር ቁጥር ተረጋግጧል።",
+      "status": "success"
+    },
+    {
+      "id": "log-1796760179375-55ded5",
+      "timestamp": "2026-12-08T20:02:59.375Z",
+      "actor": "የቀጠናው አስተባባሪ",
+      "action": "ወደ ስርዓቱ ገብተዋል (ደቡብ ምዕራብ ቀጠና)",
+      "detail": "የቀጠና መግቢያ (የቀጠናው አስተባባሪ)",
+      "status": "info"
+    },
+    {
+      "id": "log-1796760179301-fc273a",
+      "timestamp": "2026-12-08T20:02:59.302Z",
+      "actor": "መጋቢ ደስታ ደኤ (የዋና አድሚን)",
+      "action": "ወደ ስርዓቱ ገብተዋል (የዋና አድሚን)",
+      "detail": "በዋና አድሚን ሚስጢር ቁጥር ተረጋግጧል።",
+      "status": "success"
+    },
+    {
+      "id": "log-1796759942720-9bcf2e",
+      "timestamp": "2026-12-08T19:59:02.720Z",
+      "actor": "መጋቢ ደስታ ደኤ (የዋና አድሚን)",
+      "action": "ወደ ስርዓቱ ገብተዋል (የዋና አድሚን)",
+      "detail": "በዋና አድሚን ሚስጢር ቁጥር ተረጋግጧል።",
+      "status": "success"
+    },
+    {
+      "id": "log-1796759942670-8e33ef",
+      "timestamp": "2026-12-08T19:59:02.670Z",
+      "actor": "የቀጠናው አስተባባሪ",
+      "action": "ወደ ስርዓቱ ገብተዋል (ደቡብ ምዕራብ ቀጠና)",
+      "detail": "የቀጠና መግቢያ (የቀጠናው አስተባባሪ)",
+      "status": "info"
+    },
+    {
+      "id": "log-1796759942607-1da9fa",
+      "timestamp": "2026-12-08T19:59:02.607Z",
+      "actor": "ያልተረጋገጠ ሙከራ (ደቡብ ምዕራብ ቀጠና)",
+      "action": "የቀጠና መግቢያ ሙከራ አልተሳካም",
+      "detail": "የተሳሳተ ወይም ያልተፈጠረ የቀጠና ሚስጢር ቁጥር።",
+      "status": "warning"
+    },
+    {
+      "id": "log-1796759942528-b80adf",
+      "timestamp": "2026-12-08T19:59:02.534Z",
+      "actor": "ያልተረጋገጠ ሙከራ (ሕብረቶች)",
+      "action": "የሕብረት መግቢያ ሙከራ አልተሳካም",
+      "detail": "ሕብረት: mirab-abaya",
+      "status": "warning"
+    }
+  ]
+}

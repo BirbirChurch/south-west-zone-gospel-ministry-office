@@ -1,0 +1,6 @@
+{
+  "name": "ደቡብ ምዕራብ ቀጠና ቃለ ሕይወት ሚሽን ክፍል",
+  "description": "ለደቡብ ምዕራብ ቀጠና ቃለ ሕይወት ቤተክርስቲያን ሚሽን ክፍል — የወንጌል አገልግሎት፣ የሚሽነሪዎች ሪፖርት፣ የመንፈሳዊ ዘርፍ እና የአስተዳደር መከታተያ ዳሽቦርድ እና ሞባይል መተግበሪያ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
