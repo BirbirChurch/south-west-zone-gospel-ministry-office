@@ -26,8 +26,9 @@ const __dirname = path.dirname(__filename);
 
 function resolveBundledDataDir(): string {
   const candidates = [
-    path.resolve(__dirname, '..', 'data'),
     path.resolve(process.cwd(), 'data'),
+    path.resolve(__dirname, '..', 'data'),
+    path.resolve(__dirname, 'data'),
   ];
   for (const dir of candidates) {
     if (fs.existsSync(dir)) return dir;
@@ -44,11 +45,22 @@ const DB_FILE = path.join(DATA_DIR, 'mission-db.json');
 const AUTH_FILE = path.join(DATA_DIR, 'auth-db.json');
 const SESSION_SECRET_FILE = path.join(DATA_DIR, '.session-secret');
 
-function seedFileFromBundle(fileName: string, targetPath: string) {
+export interface ApiAppOptions {
+  bundledAuthDb?: AuthDb;
+  bundledMissionDb?: MissionStoreData;
+}
+
+let bundledFallbacks: ApiAppOptions = {};
+
+function seedFileFromBundle(fileName: string, targetPath: string, fallbackJson?: unknown) {
   if (DATA_DIR === BUNDLED_DATA_DIR || fs.existsSync(targetPath)) return;
   const bundledPath = path.join(BUNDLED_DATA_DIR, fileName);
   if (fs.existsSync(bundledPath)) {
     fs.copyFileSync(bundledPath, targetPath);
+    return;
+  }
+  if (fallbackJson !== undefined) {
+    fs.writeFileSync(targetPath, JSON.stringify(fallbackJson, null, 2), 'utf-8');
   }
 }
 
@@ -155,7 +167,7 @@ function ensureDirs() {
 
 function readDb(): MissionStoreData {
   ensureDirs();
-  seedFileFromBundle('mission-db.json', DB_FILE);
+  seedFileFromBundle('mission-db.json', DB_FILE, bundledFallbacks.bundledMissionDb);
   if (!fs.existsSync(DB_FILE)) {
     fs.writeFileSync(DB_FILE, JSON.stringify(INITIAL_MISSION_DATA, null, 2), 'utf-8');
   }
@@ -179,7 +191,7 @@ function writeDb(data: MissionStoreData) {
 
 function readAuthDb(): AuthDb {
   ensureDirs();
-  seedFileFromBundle('auth-db.json', AUTH_FILE);
+  seedFileFromBundle('auth-db.json', AUTH_FILE, bundledFallbacks.bundledAuthDb);
   if (!fs.existsSync(AUTH_FILE)) {
     const initial: AuthDb = {
       superAdminHash: null,
@@ -207,11 +219,17 @@ function writeAuthDb(authDb: AuthDb) {
   fs.writeFileSync(AUTH_FILE, JSON.stringify(authDb, null, 2), 'utf-8');
 }
 
-const SESSION_SECRET = loadOrCreateSessionSecret();
+let SESSION_SECRET = '';
+function getSessionSecret(): string {
+  if (!SESSION_SECRET) {
+    SESSION_SECRET = loadOrCreateSessionSecret();
+  }
+  return SESSION_SECRET;
+}
 
 function signSessionToken(session: AuthSession): string {
   const payload = Buffer.from(JSON.stringify(session), 'utf-8').toString('base64url');
-  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  const sig = crypto.createHmac('sha256', getSessionSecret()).update(payload).digest('base64url');
   return `${payload}.${sig}`;
 }
 
@@ -221,7 +239,7 @@ function verifySessionToken(token: string): AuthSession | null {
   const [payload, sig] = parts;
   if (!payload || !sig) return null;
   const expectedSig = crypto
-    .createHmac('sha256', SESSION_SECRET)
+    .createHmac('sha256', getSessionSecret())
     .update(payload)
     .digest('base64url');
   const a = Buffer.from(sig);
@@ -471,7 +489,10 @@ function mergeScopedFellowshipData(
   };
 }
 
-export function createApiApp(): Express {
+export function createApiApp(options?: ApiAppOptions): Express {
+  if (options) {
+    bundledFallbacks = options;
+  }
   const app = express();
   app.set('trust proxy', true);
   app.use(express.json({ limit: '5mb' }));
